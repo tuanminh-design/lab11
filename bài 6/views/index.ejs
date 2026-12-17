@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Danh sách người dùng</title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+  <main>
+    <h1>Danh sách người dùng ở đây</h1>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>id</th>
+            <th>name</th>
+            <th>age</th>
+            <th><a href="/form-add">Thêm</a></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% ds.forEach(item => { %>
+            <tr>
+              <td><%= item._id %></td>
+              <td><%= item.name %></td>
+              <td><%= item.age %></td>
+              <td>
+                <a href="/form-update/<%= item._id %>">Update</a> ||
+                <a href="/form-delete/<%= item._id %>">Delete</a>
+              </td>
+            </tr>
+          <% }) %>
+          <% if (ds.length === 0) { %>
+            <tr><td colspan="4">Chưa có người dùng. Nhấn “Thêm” để tạo người dùng đầu tiên.</td></tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>

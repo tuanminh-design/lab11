@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Xóa người dùng</title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+  <main>
+    <h1>Xóa người dùng</h1>
+    <p>Bạn có muốn xóa <strong><%= user.name %></strong> (<%= user.age %> tuổi) không?</p>
+    <form method="post" action="/form-delete/<%= user._id %>">
+      <button type="submit" class="delete">Xác nhận xóa</button>
+      <a href="/">Hủy</a>
+    </form>
+  </main>
+</body>
+</html>

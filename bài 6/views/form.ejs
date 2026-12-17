@@ -1,0 +1,26 @@
+<% const editing = Boolean(user._id); %>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= editing ? 'Cập nhật' : 'Thêm' %> người dùng</title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+  <main>
+    <h1><%= editing ? 'Cập nhật' : 'Thêm' %> người dùng</h1>
+    <% if (error) { %>
+      <p role="alert"><%= error %></p>
+    <% } %>
+    <form method="post" action="<%= editing ? '/form-update/' + user._id : '/form-add' %>">
+      <label for="name">Tên</label>
+      <input id="name" name="name" type="text" value="<%= user.name %>" maxlength="100" required>
+      <label for="age">Tuổi</label>
+      <input id="age" name="age" type="number" value="<%= user.age %>" min="0" max="150" step="1" required>
+      <button type="submit"><%= editing ? 'Lưu thay đổi' : 'Thêm' %></button>
+      <a href="/">Hủy</a>
+    </form>
+  </main>
+</body>
+</html>
